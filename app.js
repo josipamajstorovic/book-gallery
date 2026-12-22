@@ -15,6 +15,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 let repo = [];                       // entries from books.json
+let shops = [];                      // websites I browse (entries with "shop": true)
 let added = load(KEY.added, []);     // entries added with the form
 let meta = load(KEY.meta, {});       // looked-up details, by url
 let statusOf = load(KEY.status, {}); // status changes, by url
@@ -298,7 +299,7 @@ $('#copyJson').addEventListener('click', async () => {
     if (e.added) o.added = e.added;
     return o;
   });
-  const text = JSON.stringify(list, null, 2) + '\n';
+  const text = JSON.stringify([...list, ...shops], null, 2) + '\n';
   try { await navigator.clipboard.writeText(text); toast('Copied. Paste it over the contents of books.json and commit.'); }
   catch { toast('Copy failed; your browser blocked the clipboard.'); }
 });
@@ -320,7 +321,10 @@ async function decrypt(enc, bits) {
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-CBC', iv }, ek, ct)));
 }
 function start(list) {
-  repo = Array.isArray(list) ? list.filter(e => e && e.url) : [];
+  repo = Array.isArray(list) ? list.filter(e => e && e.url && !e.shop) : [];
+  shops = Array.isArray(list) ? list.filter(e => e && e.url && e.shop) : [];
+  $('#shoplist').innerHTML = shops.map(s => `<a class="chip" href="${esc(web(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name || new URL(s.url).hostname.replace(/^www\./, ''))} ↗</a>`).join('');
+  $('#shops').hidden = !shops.length;
   document.body.classList.remove('locked'); $('#lock').hidden = true;
   render(); lookupMissing();
 }
