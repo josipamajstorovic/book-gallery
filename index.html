@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book gallery</title>
+<meta name="description" content="A gallery of book covers I'm interested in, each with its details and the link where I found it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Book gallery</h1>
+      <p id="count">Books I want to remember, and where I found them.</p>
+    </div>
+    <form id="add" autocomplete="off">
+      <input id="url" type="url" inputmode="url" placeholder="Paste a link to a book (Goodreads, a shop, a blog…)" aria-label="Link to a book" required>
+      <input id="hintTitle" type="text" placeholder="Title or author, if the link doesn't show it (optional)" aria-label="Title or author hint">
+      <button class="btn" type="submit">Add book</button>
+      <p id="hint">The title, author, cover and summary are looked up from the link automatically.</p>
+    </form>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <form id="lock" hidden autocomplete="on">
+      <h2>This gallery is private</h2>
+      <p class="muted">Enter the password to see the books.</p>
+      <input type="text" name="username" value="book-gallery" autocomplete="username" hidden>
+      <input id="pw" type="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required>
+      <label class="rem"><input id="remember" type="checkbox" checked> Remember on this device</label>
+      <button class="btn" type="submit" id="unlockBtn">Unlock</button>
+      <p id="lockMsg" role="alert"></p>
+    </form>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+      <input id="q" type="search" placeholder="Search title, author, genre" aria-label="Search books">
+    </div>
+    <div id="grid" aria-live="polite"><p class="muted">Loading books…</p></div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap foot">
+    <p id="localNote" class="muted"></p>
+    <div class="chips">
+      <button class="btn ghost" id="copyJson" type="button" hidden>Copy list for books.json</button>
+      <button class="btn ghost" id="lockBtn" type="button" hidden>Lock</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg"></dialog>
+<dialog id="edit">
+  <form class="ed" id="edform" autocomplete="off">
+    <h2 id="edh">Edit details</h2>
+    <p class="full edmsg" id="edmsg" hidden></p>
+    <div class="full edtop">
+      <div class="prev" id="prev"></div>
+      <div class="edcov">
+        <label>Cover image address<input id="f-cover" type="url" placeholder="https://…/cover.jpg"></label>
+        <p class="help">On the shop page, right-click the cover picture and choose <b>Copy image address</b> (on a phone: press and hold it). Then paste it here.</p>
+        <a class="btn ghost" id="edopen" target="_blank" rel="noopener noreferrer">Open the shop page ↗</a>
+      </div>
+    </div>
+    <label class="full">Title<input id="f-title" required></label>
+    <label class="full">Subtitle<input id="f-subtitle"></label>
+    <label>Author<input id="f-author"></label>
+    <label>Publisher<input id="f-publisher"></label>
+    <label>Year<input id="f-year" inputmode="numeric"></label>
+    <label>Pages<input id="f-pages" inputmode="numeric"></label>
+    <label>Format<input id="f-format" placeholder="Hardcover, 24 × 33 cm"></label>
+    <label>Price<input id="f-price" placeholder="€45"></label>
+    <label>ISBN<input id="f-isbn" inputmode="numeric"></label>
+    <label>Genres<input id="f-genres" placeholder="Art, Design"></label>
+    <label class="full">Description<textarea id="f-description" rows="5" placeholder="Paste the description from the shop page"></textarea></label>
+    <label class="full">My notes<textarea id="f-notes" rows="3" placeholder="Who recommended it, why it caught your eye…"></textarea></label>
+    <div class="acts full">
+      <button class="btn" type="submit">Save</button>
+      <button class="btn ghost" type="button" id="edcancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
