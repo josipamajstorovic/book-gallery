@@ -171,6 +171,7 @@ function render() {
     ? `${local ? `${local} book${local > 1 ? 's were' : ' was'} added in this browser only. ` : ''}${nEdits ? `${nEdits} book${nEdits > 1 ? 's have' : ' has'} details filled in here. ` : ''}Changes made here are saved in this browser. To keep them on GitHub, copy the list and paste it into books.json.`
     : 'The books on this page come from books.json in the GitHub repository.';
   $('#copyJson').hidden = !changed;
+  $('#forgetLocal').hidden = !changed;
   if (openUrl && $('#dlg').open) showDetail(openUrl, true);
 }
 
@@ -274,6 +275,16 @@ $('#dlg').addEventListener('change', e => {
   statusOf[openUrl] = e.target.value; store(KEY.status, statusOf); render();
 });
 $('#dlg').addEventListener('close', () => { openUrl = null; armDel = false; });
+
+// Drop everything saved only in this browser, so the page shows exactly books.json again.
+let armForget = false;
+$('#forgetLocal').addEventListener('click', () => {
+  if (!armForget) { armForget = true; $('#forgetLocal').textContent = 'Click again: first copy the list if anything is new'; return; }
+  for (const k of [KEY.added, KEY.edits, KEY.status, KEY.removed]) { try { localStorage.removeItem(k); } catch {} }
+  added = []; edits = {}; statusOf = {}; removed = []; armForget = false;
+  $('#forgetLocal').textContent = 'Clear browser-only changes';
+  render(); toast('Browser-only changes cleared. The page now shows the shared list.');
+});
 
 // The full list in books.json format, to paste into the repository.
 $('#copyJson').addEventListener('click', async () => {
