@@ -4,7 +4,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const web = u => /^https?:\/\//i.test(u || '') ? u : '';
-const STATUSES = ['Want to read', 'Reading', 'Read'];
+const STATUSES = ['Not owned', 'Owned'];
 const COLORS = [['#d93a22','#fff'],['#2433d6','#fff'],['#f2c230','#17120f'],['#17120f','#f3eee9'],['#f08bb0','#17120f'],['#6b3fa0','#fff'],['#e8e1d6','#17120f'],['#0f6e8c','#fff'],['#ff7a3d','#17120f'],['#7a1f2b','#fbe9d8']];
 const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 
@@ -40,7 +40,7 @@ function books() {
     const pick = k => (e[k] !== undefined && e[k] !== '' ? e[k] : m[k]);
     out.push({
       url: e.url, order: i, fromRepo: !!e.fromRepo, notes: e.notes || '',
-      status: statusOf[e.url] || e.status || 'Want to read',
+      status: (statusOf[e.url] || e.status) === 'Owned' ? 'Owned' : 'Not owned',
       title: pick('title') || slugTitle(e.url) || 'Untitled',
       subtitle: pick('subtitle'), author: pick('author'), year: pick('year'), publisher: pick('publisher'),
       pages: pick('pages'), format: e.format, price: e.price, isbn: pick('isbn') || isbnFromUrl(e.url), genres: pick('genres') || [],
@@ -156,7 +156,7 @@ document.addEventListener('load', e => { const i = e.target; if (i.tagName === '
 function render() {
   const all = books();
   const n = s => all.filter(b => s === 'All' || b.status === s).length;
-  $('#chips').innerHTML = ['All', ...STATUSES].map(s => `<button class="chip" data-f="${s}" aria-pressed="${s === filter}">${s}<b>${n(s)}</b></button>`).join('');
+  $('#chips').innerHTML = ['All', 'Owned'].map(s => `<button class="chip" data-f="${s}" aria-pressed="${s === filter}">${s}<b>${n(s)}</b></button>`).join('');
   $('#count').textContent = all.length ? `${all.length} book${all.length > 1 ? 's' : ''} I want to remember, and where I found them.` : 'Books I want to remember, and where I found them.';
   const w = q.toLowerCase();
   const list = all.filter(b => (filter === 'All' || b.status === filter) && (!w || [b.title, b.subtitle, b.author, b.genres.join(' '), b.notes].join(' ').toLowerCase().includes(w)));
@@ -194,7 +194,7 @@ function showDetail(url, keep) {
       <div class="src"><small>Where it comes from · ${esc(b.site)}</small>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open the original link ↗</a><small style="margin-top:4px;overflow-wrap:anywhere">${esc(b.url)}</small>` : esc(b.url)}</div>
       ${b.links.length ? `<p class="found">Details from ${b.links.map(l => `<a href="${esc(web(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`).join(', ')}</p>` : ''}
       <div class="acts">
-        <select id="dstatus" aria-label="Reading status">${STATUSES.map(s => `<option${s === b.status ? ' selected' : ''}>${s}</option>`).join('')}</select>
+        <select id="dstatus" aria-label="Owned or not">${STATUSES.map(s => `<option${s === b.status ? ' selected' : ''}>${s}</option>`).join('')}</select>
         <button class="btn${nf && !b.curated ? '' : ' ghost'}" id="dedit">${nf && !b.curated ? 'Fill in details' : 'Edit details'}</button>
         ${b.curated ? '' : '<button class="btn ghost" id="dlook">Look up again</button>'}
         <button class="btn warn" id="ddel">${armDel ? 'Click again to remove' : 'Remove'}</button>

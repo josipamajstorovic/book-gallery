@@ -25,7 +25,7 @@ After changing it, run `tools/publish.sh` so the list is re-encrypted with the n
 
 ```json
 [
-  { "url": "https://www.goodreads.com/book/show/186074.The_Name_of_the_Wind", "status": "Want to read" }
+  { "url": "https://www.goodreads.com/book/show/186074.The_Name_of_the_Wind", "status": "Not owned" }
 ]
 ```
 
@@ -44,7 +44,7 @@ If a link doesn't show which book it is, or the wrong book comes up, add a hint 
 | `description` | Summary, when none is found online              |
 | `cover`  | Link to a cover image, to replace the automatic one  |
 | `notes`  | My own notes, shown in the details                   |
-| `status` | `Want to read`, `Reading` or `Read`                  |
+| `status` | `Not owned` or `Owned`                              |
 | `lookup` | `false` to turn off the automatic lookup for this book |
 
 **From the website:** paste a link into the box at the top. If the book can't be found automatically (common for
