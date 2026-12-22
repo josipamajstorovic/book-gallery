@@ -1,3 +1,4 @@
 # The readable book list stays on this computer; only books.enc.json goes to GitHub.
 books.json
 .DS_Store
+novels-from-bookmarks.md
