@@ -98,3 +98,5 @@ body.locked #add,body.locked .bar,body.locked #grid{display:none}
 .rem{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
 .rem input{width:20px;height:20px}
 #lockMsg{color:var(--red);min-height:1.5em}
+[hidden]{display:none!important}
+body.locked footer{display:none}
